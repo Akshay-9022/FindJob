@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Jobs | FindJob HR</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/hr.css">
+
+    
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="hr-header">
+        <div class="hr-header-container">
+
+            <a href="dashboard.html" class="hr-logo">
+                <span>FindJob</span>
+            </a>
+
+            <nav class="hr-navigation">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="post-job.html">Post Job</a>
+                <a href="manage-jobs.html" class="active">Manage Jobs</a>
+                <a href="applications.html">Applications</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="hr-user-menu">
+                <span id="manageHRName">HR</span>
+                <button class="hr-logout-btn" id="manageJobsLogout">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="manage-container">
+
+        <div class="manage-heading">
+            <div>
+                <h1>Manage Jobs</h1>
+                <p>Manage and track all your company's job openings.</p>
+            </div>
+
+            <a href="post-job.html" class="add-job-btn">
+                + Post New Job
+            </a>
+        </div>
+
+        <!-- STATISTICS -->
+        <section class="manage-stats">
+
+            <div class="manage-stat">
+                <p>Total Jobs</p>
+                <h2 id="manageTotalJobs">0</h2>
+            </div>
+
+            <div class="manage-stat">
+                <p>Open Jobs</p>
+                <h2 id="manageOpenJobs">0</h2>
+            </div>
+
+            <div class="manage-stat">
+                <p>Closed Jobs</p>
+                <h2 id="manageClosedJobs">0</h2>
+            </div>
+
+        </section>
+
+        <!-- JOB LIST -->
+        <section class="manage-card">
+
+            <div class="manage-toolbar">
+
+                <input type="search"
+                    id="manageJobSearch"
+                    placeholder="Search by job title or location...">
+
+                <select id="manageJobStatus">
+                    <option value="all">All Jobs</option>
+                    <option value="open">Open Jobs</option>
+                    <option value="closed">Closed Jobs</option>
+                </select>
+
+            </div>
+
+            <div id="manageJobsList" class="jobs-list">
+
+                <div class="empty-jobs">
+                    Loading your jobs...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- EDIT MODAL -->
+    <div class="edit-modal" id="editJobModal">
+
+        <div class="edit-modal-content">
+
+            <div class="edit-modal-header">
+                <h2>Edit Job Details</h2>
+                <button class="close-modal" id="closeEditModal">&times;</button>
+            </div>
+
+            <form id="editJobForm">
+
+                <input type="hidden" id="editJobId">
+
+                <div class="edit-form-grid">
+
+                    <div class="edit-group">
+                        <label for="editJobTitle">Job Title</label>
+                        <input type="text" id="editJobTitle" required>
+                    </div>
+
+                    <div class="edit-group">
+                        <label for="editJobCategory">Category</label>
+                        <input type="text" id="editJobCategory" required>
+                    </div>
+
+                    <div class="edit-group">
+                        <label for="editJobLocation">Location</label>
+                        <input type="text" id="editJobLocation" required>
+                    </div>
+
+                    <div class="edit-group">
+                        <label for="editJobType">Job Type</label>
+                        <select id="editJobType" required>
+                            <option>Full Time</option>
+                            <option>Part Time</option>
+                            <option>Internship</option>
+                            <option>Contract</option>
+                            <option>Freelance</option>
+                        </select>
+                    </div>
+
+                    <div class="edit-group">
+                        <label for="editWorkMode">Work Mode</label>
+                        <select id="editWorkMode" required>
+                            <option>Work From Office</option>
+                            <option>Work From Home</option>
+                            <option>Hybrid</option>
+                        </select>
+                    </div>
+
+                    <div class="edit-group">
+                        <label for="editExperience">Experience</label>
+                        <input type="text" id="editExperience" required>
+                    </div>
+
+                    <div class="edit-group">
+                        <label for="editSalary">Salary</label>
+                        <input type="text" id="editSalary" required>
+                    </div>
+
+                    <div class="edit-group">
+                        <label for="editVacancies">Vacancies</label>
+                        <input type="number" id="editVacancies" min="1" required>
+                    </div>
+
+                    <div class="edit-group full">
+                        <label for="editDeadline">Application Deadline</label>
+                        <input type="date" id="editDeadline">
+                    </div>
+
+                    <div class="edit-group full">
+                        <label for="editDescription">Job Description</label>
+                        <textarea id="editDescription" required></textarea>
+                    </div>
+
+                    <div class="edit-group full">
+                        <label for="editResponsibilities">Responsibilities</label>
+                        <textarea id="editResponsibilities"></textarea>
+                    </div>
+
+                    <div class="edit-group full">
+                        <label for="editRequirements">Requirements</label>
+                        <textarea id="editRequirements"></textarea>
+                    </div>
+
+                    <div class="edit-group full">
+                        <label for="editSkills">Skills (comma separated)</label>
+                        <input type="text" id="editSkills" required>
+                    </div>
+
+                </div>
+
+                <div class="edit-actions">
+                    <button type="button" class="edit-cancel" id="cancelEditJob">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="edit-save">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+    <footer class="hr-footer">
+        <p>© <span id="manageJobsYear"></span> FindJob. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/manage-jobs.js"></script>
+<link rel="stylesheet" href="../assets/css/hr-manage-jobs.css">
+</body>
+</html>

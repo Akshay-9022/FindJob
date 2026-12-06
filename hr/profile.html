@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Profile | FindJob</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/hr.css">
+
+   
+</head>
+
+<body>
+
+<header class="hr-header">
+    <div class="hr-header-container">
+
+        <a href="dashboard.html" class="hr-logo">
+            <span>Find</span>Job
+        </a>
+
+        <nav class="hr-navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="post-job.html">Post Job</a>
+            <a href="manage-jobs.html">Manage Jobs</a>
+            <a href="applications.html">Applications</a>
+            <a href="profile.html" class="active">Profile</a>
+        </nav>
+
+        <div class="hr-user-menu">
+            <span id="hrProfileHeaderName">HR</span>
+            <button type="button" class="hr-logout-btn" id="hrProfileLogout">
+                Logout
+            </button>
+        </div>
+
+    </div>
+</header>
+
+<main class="profile-container">
+
+    <div class="profile-heading">
+        <h1>HR Profile</h1>
+        <p>Manage your personal and company information.</p>
+    </div>
+
+    <div class="profile-layout">
+
+        <aside class="profile-card">
+
+            <div class="profile-avatar" id="hrProfileAvatar">H</div>
+
+            <h2 id="hrProfileDisplayName">HR Name</h2>
+
+            <p id="hrProfileDisplayEmail">hr@example.com</p>
+
+            <span class="profile-role">HR / Recruiter</span>
+
+            <p id="hrProfileDisplayCompany" style="margin-top:15px;">
+                Company Name
+            </p>
+
+        </aside>
+
+        <section class="form-card">
+
+            <h2>Edit Profile Information</h2>
+
+            <form id="hrProfileForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="hrName">Full Name *</label>
+                        <input type="text" id="hrName" required
+                               placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hrEmail">Email Address</label>
+                        <input type="email" id="hrEmail" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hrPhone">Phone Number *</label>
+                        <input type="tel" id="hrPhone" required
+                               maxlength="10" pattern="[6-9][0-9]{9}"
+                               placeholder="Enter 10 digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hrCompany">Company Name *</label>
+                        <input type="text" id="hrCompany" required
+                               placeholder="Enter company name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hrDesignation">Designation</label>
+                        <input type="text" id="hrDesignation"
+                               placeholder="e.g. HR Manager">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hrLocation">Company Location</label>
+                        <input type="text" id="hrLocation"
+                               placeholder="City, State">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hrWebsite">Company Website</label>
+                        <input type="url" id="hrWebsite"
+                               placeholder="https://example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="hrLinkedIn">LinkedIn Profile</label>
+                        <input type="url" id="hrLinkedIn"
+                               placeholder="https://linkedin.com/in/...">
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="hrAbout">About You / Company</label>
+                        <textarea id="hrAbout"
+                                  placeholder="Write about yourself or your company..."></textarea>
+                    </div>
+
+                </div>
+
+                <div class="profile-actions">
+
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                    <button type="reset" class="reset-btn" id="hrProfileReset">
+                        Reset
+                    </button>
+
+                </div>
+
+                <div id="hrProfileMessage"></div>
+
+            </form>
+
+            <div class="profile-note">
+                <strong>Note:</strong> Your email address is read-only because
+                it is used for login. Other profile details can be updated.
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer class="hr-footer">
+    <p>© <span id="hrProfileYear"></span> FindJob. All rights reserved.</p>
+</footer>
+
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/hr-profile.js"></script>
+<link rel="stylesheet" href="../assets/css/hr-profile.css">
+</body>
+</html>

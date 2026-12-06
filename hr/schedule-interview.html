@@ -1,0 +1,475 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Interview | FindJob HR</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/hr.css">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: #f5f7fc;
+            color: #18243a;
+            font-family: Arial, sans-serif;
+        }
+
+        .interview-container {
+            width: min(1000px, 94%);
+            margin: 35px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1757c2;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .page-heading { margin-bottom: 25px; }
+
+        .page-heading h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #718096;
+        }
+
+        .interview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .interview-card {
+            background: #fff;
+            border: 1px solid #e7ebf3;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(20, 40, 80, .035);
+            min-width: 0;
+        }
+
+        .card-heading {
+            font-size: 18px;
+            margin: 0 0 20px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .student-box {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .student-avatar {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #e8f0ff;
+            color: #1757c2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .student-box h3 {
+            margin: 0 0 6px;
+            font-size: 17px;
+        }
+
+        .student-box p {
+            margin: 0;
+            color: #718096;
+            font-size: 13px;
+            word-break: break-word;
+        }
+
+        .info-item { margin-bottom: 17px; }
+
+        .info-item label {
+            display: block;
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .info-item p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .form-group { margin-bottom: 17px; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group label span { color: #d32f2f; }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce2ed;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+        }
+
+        .form-group textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .conditional-field { display: none; }
+
+        .email-option {
+            padding: 15px;
+            border: 1px solid #dbe7ff;
+            background: #f4f7ff;
+            border-radius: 9px;
+            margin: 20px 0;
+        }
+
+        .email-option label {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            color: #1748a0;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        .email-option input {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+            margin: 1px 0 0;
+            accent-color: #1757c2;
+        }
+
+        .email-option small {
+            display: block;
+            margin: 8px 0 0 27px;
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .schedule-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1757c2;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .schedule-btn:hover { background: #12469d; }
+
+        .schedule-btn:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .not-found {
+            display: none;
+            background: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #e7ebf3;
+        }
+
+        .not-found a {
+            color: #1757c2;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .note-box {
+            padding: 14px;
+            background: #edf4ff;
+            border-radius: 8px;
+            color: #315a94;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .hr-email-display {
+            color: #1757c2;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 800px) {
+            .interview-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 550px) {
+            .interview-container { margin: 23px auto; }
+            .interview-card { padding: 18px; }
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .page-heading h1 { font-size: 23px; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="hr-header">
+        <div class="hr-header-container">
+
+            <a href="dashboard.html" class="hr-logo">
+                Find<span>Job</span>
+            </a>
+
+            <nav class="hr-navigation">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="post-job.html">Post Job</a>
+                <a href="manage-jobs.html">Manage Jobs</a>
+                <a href="applications.html" class="active">Applications</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="hr-user-menu">
+                <span id="scheduleHRName">HR</span>
+                <button class="hr-logout-btn" id="scheduleLogout">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="interview-container">
+
+        <a href="applications.html" class="back-link">
+            ← Back to Applications
+        </a>
+
+        <section class="page-heading">
+            <h1>Schedule Interview</h1>
+            <p>Set up an interview with the selected student.</p>
+        </section>
+
+        <div id="scheduleMessage" class="form-message"></div>
+
+        <section id="scheduleNotFound" class="not-found">
+            <h2>Application Not Found</h2>
+            <p>This application does not exist or you don't have permission to access it.</p>
+            <a href="applications.html">Go Back to Applications</a>
+        </section>
+
+        <div id="scheduleContent" style="display:none;">
+
+            <div class="interview-grid">
+
+                <!-- STUDENT INFORMATION -->
+                <aside>
+                    <section class="interview-card">
+
+                        <h2 class="card-heading">Student Information</h2>
+
+                        <div class="student-box">
+                            <div class="student-avatar" id="scheduleStudentInitial">S</div>
+                            <div>
+                                <h3 id="scheduleStudentName">Student Name</h3>
+                                <p id="scheduleStudentEmail">student@email.com</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Phone Number</label>
+                            <p id="scheduleStudentPhone">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Job Title</label>
+                            <p id="scheduleJobTitle">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Company</label>
+                            <p id="scheduleCompany">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Application ID</label>
+                            <p id="scheduleApplicationId">-</p>
+                        </div>
+
+                        <div class="info-item">
+                            <label>Your HR Email</label>
+                            <p id="scheduleHREmail" class="hr-email-display">-</p>
+                        </div>
+
+                    </section>
+
+                    <div class="note-box">
+                        <strong>Note:</strong>
+                        Scheduling an interview updates the student's application status and makes the interview visible on their My Interviews page.
+                    </div>
+                </aside>
+
+                <!-- INTERVIEW FORM -->
+                <section class="interview-card">
+
+                    <h2 class="card-heading">Interview Details</h2>
+
+                    <form id="scheduleInterviewForm">
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+                                <label for="interviewDate">
+                                    Interview Date <span>*</span>
+                                </label>
+                                <input type="date" id="interviewDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interviewTime">
+                                    Interview Time <span>*</span>
+                                </label>
+                                <input type="time" id="interviewTime" required>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interviewMode">
+                                Interview Mode <span>*</span>
+                            </label>
+
+                            <select id="interviewMode" required>
+                                <option value="">Select Interview Mode</option>
+                                <option value="Online">Online</option>
+                                <option value="Offline">Offline</option>
+                                <option value="Phone">Phone Interview</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group conditional-field" id="meetingLinkGroup">
+                            <label for="meetingLink">Meeting Link <span>*</span></label>
+                            <input
+                                type="url"
+                                id="meetingLink"
+                                placeholder="https://meet.google.com/..."
+                            >
+                        </div>
+
+                        <div class="form-group conditional-field" id="locationGroup">
+                            <label for="interviewLocation">Interview Location <span>*</span></label>
+                            <input
+                                type="text"
+                                id="interviewLocation"
+                                placeholder="Enter office address"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="interviewMessage">
+                                Interview Instructions / Message
+                            </label>
+                            <textarea
+                                id="interviewMessage"
+                                placeholder="Enter interview instructions, documents to bring, preparation details..."
+                            ></textarea>
+                        </div>
+
+                        <!-- EMAIL OPTION -->
+                        <div class="email-option">
+                            <label for="sendInterviewEmail">
+                                <input
+                                    type="checkbox"
+                                    id="sendInterviewEmail"
+                                    checked
+                                >
+                                <span>Send Interview Schedule Email to Student</span>
+                            </label>
+
+                            <small>
+                                After scheduling, a pre-filled email draft will open.
+                                Review the details and click Send in your email application.
+                            </small>
+                        </div>
+
+                        <button type="submit" class="schedule-btn" id="scheduleSubmitBtn">
+                            Schedule Interview
+                        </button>
+
+                    </form>
+
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="hr-footer">
+        <p>© <span id="scheduleYear"></span> FindJob. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/email.js"></script>
+    <script src="../assets/js/schedule-interview.js"></script>
+
+</body>
+</html>

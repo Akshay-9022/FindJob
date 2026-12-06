@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Job | Find Your Dream Job</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+    <div class="container nav-container">
+
+      <a href="dashboard.html" class="jobs-logo">
+    <i class="fas fa-briefcase"></i>
+    Find<span>Job</span>
+</a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="active">Home</a>
+            <a href="#jobs">Find Jobs</a>
+            <a href="#categories">Categories</a>
+            <a href="#companies">Companies</a>
+            <a href="#about">About Us</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+    </div>
+</header>
+
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container hero-container">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">
+                <i class="fa-solid fa-star"></i>
+                India's Smart Job Search Platform
+            </span>
+
+            <h1>
+                Find Your <span>Dream Job</span>
+                And Build Your Future
+            </h1>
+
+            <p>
+                Discover thousands of job opportunities from
+                trusted companies. Find the right career that
+                matches your skills and passion.
+            </p>
+
+            <!-- Search Box -->
+            <form class="search-box" id="homeSearch">
+
+                <div class="search-field">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input
+                        type="text"
+                        id="searchKeyword"
+                        placeholder="Job title, skills or company"
+                    >
+                </div>
+
+                <div class="search-field">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input
+                        type="text"
+                        id="searchLocation"
+                        placeholder="Enter location"
+                    >
+                </div>
+
+                <button type="submit" class="search-btn">
+                    Search Jobs
+                </button>
+
+            </form>
+
+            <div class="popular-search">
+                <strong>Popular:</strong>
+                <a href="student/jobs.html?keyword=Java">Java</a>
+                <a href="student/jobs.html?keyword=Developer">Developer</a>
+                <a href="student/jobs.html?keyword=Testing">Testing</a>
+                <a href="student/jobs.html?keyword=Data Analyst">Data Analyst</a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800"
+                alt="Professionals working together"
+            >
+
+            <div class="floating-card card-one">
+                <i class="fa-solid fa-circle-check"></i>
+                <div>
+                    <strong>500+ Jobs</strong>
+                    <small>Available Opportunities</small>
+                </div>
+            </div>
+
+            <div class="floating-card card-two">
+                <i class="fa-solid fa-users"></i>
+                <div>
+                    <strong>Find Your Team</strong>
+                    <small>Connect with companies</small>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Statistics -->
+<section class="stats-section">
+    <div class="container stats-grid">
+
+        <div class="stat-box">
+            <i class="fa-solid fa-briefcase"></i>
+            <h2>10K+</h2>
+            <p>Jobs Available</p>
+        </div>
+
+        <div class="stat-box">
+            <i class="fa-solid fa-building"></i>
+            <h2>500+</h2>
+            <p>Companies</p>
+        </div>
+
+        <div class="stat-box">
+            <i class="fa-solid fa-user-tie"></i>
+            <h2>20K+</h2>
+            <p>Job Seekers</p>
+        </div>
+
+        <div class="stat-box">
+            <i class="fa-solid fa-handshake"></i>
+            <h2>5K+</h2>
+            <p>Successful Hires</p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Categories -->
+<section class="categories-section" id="categories">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Explore Categories</span>
+            <h2>Popular Job Categories</h2>
+            <p>Find jobs that match your interests and skills.</p>
+        </div>
+
+        <div class="categories-grid">
+
+            <a href="student/jobs.html?category=IT" class="category-card">
+                <div class="category-icon blue">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+                <h3>IT & Software</h3>
+                <p>120+ Jobs</p>
+            </a>
+
+            <a href="student/jobs.html?category=Marketing" class="category-card">
+                <div class="category-icon orange">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <h3>Marketing</h3>
+                <p>80+ Jobs</p>
+            </a>
+
+            <a href="student/jobs.html?category=Finance" class="category-card">
+                <div class="category-icon green">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <h3>Finance</h3>
+                <p>60+ Jobs</p>
+            </a>
+
+            <a href="student/jobs.html?category=Design" class="category-card">
+                <div class="category-icon purple">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+                <h3>Design</h3>
+                <p>45+ Jobs</p>
+            </a>
+
+            <a href="student/jobs.html?category=HR" class="category-card">
+                <div class="category-icon pink">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3>Human Resource</h3>
+                <p>35+ Jobs</p>
+            </a>
+
+            <a href="student/jobs.html?category=Sales" class="category-card">
+                <div class="category-icon yellow">
+                    <i class="fa-solid fa-chart-pie"></i>
+                </div>
+                <h3>Sales</h3>
+                <p>55+ Jobs</p>
+            </a>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- Featured Jobs -->
+<section class="featured-section" id="jobs">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Latest Opportunities</span>
+            <h2>Featured Jobs</h2>
+            <p>Explore opportunities from top companies.</p>
+        </div>
+
+        <div class="jobs-grid">
+
+            <div class="job-card">
+                <div class="job-top">
+                    <div class="company-logo">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <span class="job-type">Full Time</span>
+                </div>
+
+                <h3>Frontend Developer</h3>
+                <p class="company-name">Tech Solutions Pvt Ltd</p>
+
+                <div class="job-info">
+                    <span><i class="fa-solid fa-location-dot"></i> Pune</span>
+                    <span><i class="fa-solid fa-indian-rupee-sign"></i> 3-5 LPA</span>
+                </div>
+
+                <div class="job-bottom">
+                    <span>Fresher</span>
+                    <a href="student/jobs.html">View Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+
+            <div class="job-card">
+                <div class="job-top">
+                    <div class="company-logo orange-logo">
+                        <i class="fa-solid fa-vial"></i>
+                    </div>
+                    <span class="job-type">Full Time</span>
+                </div>
+
+                <h3>Software Tester</h3>
+                <p class="company-name">Digital Systems</p>
+
+                <div class="job-info">
+                    <span><i class="fa-solid fa-location-dot"></i> Mumbai</span>
+                    <span><i class="fa-solid fa-indian-rupee-sign"></i> 2-4 LPA</span>
+                </div>
+
+                <div class="job-bottom">
+                    <span>0-1 Year</span>
+                    <a href="student/jobs.html">View Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+
+            <div class="job-card">
+                <div class="job-top">
+                    <div class="company-logo green-logo">
+                        <i class="fa-brands fa-java"></i>
+                    </div>
+                    <span class="job-type">Hybrid</span>
+                </div>
+
+                <h3>Java Developer</h3>
+                <p class="company-name">Innovate Technologies</p>
+
+                <div class="job-info">
+                    <span><i class="fa-solid fa-location-dot"></i> Bangalore</span>
+                    <span><i class="fa-solid fa-indian-rupee-sign"></i> 4-6 LPA</span>
+                </div>
+
+                <div class="job-bottom">
+                    <span>Fresher</span>
+                    <a href="student/jobs.html">View Jobs <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="view-all">
+            <a href="student/jobs.html" class="outline-btn">
+                Explore All Jobs <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Companies -->
+<section class="companies-section" id="companies">
+    <div class="container">
+
+        <div class="section-heading">
+            <span>Our Hiring Partners</span>
+            <h2>Top Companies Hiring</h2>
+        </div>
+
+        <div class="company-list">
+            <div><i class="fa-solid fa-building"></i> TCS</div>
+            <div><i class="fa-solid fa-laptop"></i> Infosys</div>
+            <div><i class="fa-solid fa-globe"></i> Wipro</div>
+            <div><i class="fa-solid fa-code"></i> Accenture</div>
+            <div><i class="fa-solid fa-network-wired"></i> Tech Mahindra</div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="cta-section" id="about">
+    <div class="container cta-content">
+
+        <div>
+            <span>Start Your Career Today</span>
+            <h2>Your Next Opportunity Is Waiting For You!</h2>
+            <p>Create your profile and connect with companies.</p>
+        </div>
+
+        <a href="register.html" class="cta-btn">
+            Get Started <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container footer-grid">
+
+        <div class="footer-about">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                Find<span>Job</span>
+            </a>
+
+            <p>
+                Find Job helps students discover career opportunities
+                and connects companies with talented candidates.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="student/jobs.html">Find Jobs</a>
+            <a href="login.html">Login</a>
+            <a href="register.html">Register</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>For Candidates</h3>
+            <a href="student/jobs.html">Browse Jobs</a>
+            <a href="student/profile.html">My Profile</a>
+            <a href="student/my-applications.html">My Applications</a>
+        </div>
+
+        <div class="footer-links">
+            <h3>For Employers</h3>
+            <a href="hr/dashboard.html">HR Dashboard</a>
+            <a href="hr/post-job.html">Post a Job</a>
+            <a href="hr/applications.html">Applications</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Find Job. All Rights Reserved.</p>
+        <p>Made with <i class="fa-solid fa-heart"></i> for Your Career</p>
+    </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+
+</body>
+</html>

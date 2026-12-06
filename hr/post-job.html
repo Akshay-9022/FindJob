@@ -1,0 +1,405 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job | FindJob HR</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/hr.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F5F8FF;
+            color: #172B4D;
+            font-family: Arial, sans-serif;
+        }
+
+        .post-job-container {
+            width: 92%;
+            max-width: 1000px;
+            margin: 35px auto 60px;
+        }
+
+        .post-job-heading {
+            margin-bottom: 25px;
+        }
+
+        .post-job-heading h1 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .post-job-heading p {
+            color: #718096;
+            font-size: 13px;
+        }
+
+        .post-job-card {
+            background: #fff;
+            padding: 30px;
+            border: 1px solid #E5EAF2;
+            border-radius: 13px;
+            box-shadow: 0 4px 18px rgba(20,40,80,.04);
+        }
+
+        .form-section {
+            margin-bottom: 28px;
+        }
+
+        .form-section h2 {
+            font-size: 17px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #E5EAF2;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 19px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #34445C;
+        }
+
+        .form-group label span {
+            color: #E04444;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #DCE3EF;
+            border-radius: 7px;
+            background: #fff;
+            color: #253550;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: .2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #275DF5;
+            box-shadow: 0 0 0 3px rgba(39,93,245,.08);
+        }
+
+        .form-group textarea {
+            min-height: 115px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-group small {
+            color: #8793A5;
+            font-size: 10px;
+        }
+
+        .post-job-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            padding-top: 20px;
+            border-top: 1px solid #E5EAF2;
+        }
+
+        .post-job-actions button {
+            padding: 12px 22px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cancel-btn {
+            background: #F0F3F8;
+            color: #536176;
+        }
+
+        .publish-btn {
+            background: #275DF5;
+            color: white;
+        }
+
+        .publish-btn:hover {
+            background: #1948CE;
+        }
+
+        .form-message {
+            display: none;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+        .form-message.success {
+            display: block;
+            color: #167447;
+            background: #E8F8EF;
+        }
+
+        .form-message.error {
+            display: block;
+            color: #B52C2C;
+            background: #FFF0F0;
+        }
+
+        @media(max-width:600px) {
+            .post-job-card {
+                padding: 19px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .post-job-heading h1 {
+                font-size: 23px;
+            }
+
+            .post-job-actions {
+                flex-direction: column-reverse;
+            }
+
+            .post-job-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="hr-header">
+        <div class="hr-header-container">
+
+            <a href="dashboard.html" class="hr-logo">
+                <span>FindJob</span>
+            </a>
+
+            <nav class="hr-navigation">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="post-job.html" class="active">Post Job</a>
+                <a href="manage-jobs.html">Manage Jobs</a>
+                <a href="applications.html">Applications</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="hr-user-menu">
+                <span id="postHRName">HR</span>
+                <button class="hr-logout-btn" id="postJobLogout">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="post-job-container">
+
+        <div class="post-job-heading">
+            <h1>Post a New Job</h1>
+            <p>Create a job opening and find the right candidates for your company.</p>
+        </div>
+
+        <div class="post-job-card">
+
+            <div id="postJobMessage" class="form-message"></div>
+
+            <form id="postJobForm">
+
+                <!-- BASIC INFORMATION -->
+                <section class="form-section">
+
+                    <h2>Basic Job Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="jobTitle">Job Title <span>*</span></label>
+                            <input type="text" id="jobTitle"
+                                placeholder="e.g. Frontend Developer" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobCategory">Job Category <span>*</span></label>
+                            <select id="jobCategory" required>
+                                <option value="">Select Category</option>
+                                <option>IT & Software</option>
+                                <option>Web Development</option>
+                                <option>Software Testing</option>
+                                <option>Java Development</option>
+                                <option>Data Science</option>
+                                <option>Digital Marketing</option>
+                                <option>Human Resources</option>
+                                <option>Finance & Accounting</option>
+                                <option>Sales & Marketing</option>
+                                <option>Customer Support</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobLocation">Job Location <span>*</span></label>
+                            <input type="text" id="jobLocation"
+                                placeholder="e.g. Pune, Maharashtra" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobType">Job Type <span>*</span></label>
+                            <select id="jobType" required>
+                                <option value="">Select Job Type</option>
+                                <option>Full Time</option>
+                                <option>Part Time</option>
+                                <option>Internship</option>
+                                <option>Contract</option>
+                                <option>Freelance</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="workMode">Work Mode <span>*</span></label>
+                            <select id="workMode" required>
+                                <option value="">Select Work Mode</option>
+                                <option>Work From Office</option>
+                                <option>Work From Home</option>
+                                <option>Hybrid</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobExperience">Experience Required <span>*</span></label>
+                            <select id="jobExperience" required>
+                                <option value="">Select Experience</option>
+                                <option>Fresher</option>
+                                <option>0-1 Years</option>
+                                <option>1-2 Years</option>
+                                <option>2-3 Years</option>
+                                <option>3-5 Years</option>
+                                <option>5+ Years</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- SALARY -->
+                <section class="form-section">
+
+                    <h2>Salary & Vacancies</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="jobSalary">Salary / Package <span>*</span></label>
+                            <input type="text" id="jobSalary"
+                                placeholder="e.g. ₹3-5 LPA" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobVacancies">Number of Vacancies <span>*</span></label>
+                            <input type="number" id="jobVacancies"
+                                min="1" max="10000" placeholder="e.g. 5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jobDeadline">Application Deadline <span>*</span></label>
+                            <input type="date" id="jobDeadline" required>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- JOB DESCRIPTION -->
+                <section class="form-section">
+
+                    <h2>Job Description</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-group full-width">
+                            <label for="jobDescription">Job Description <span>*</span></label>
+                            <textarea id="jobDescription"
+                                placeholder="Describe this job role..." required></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="jobResponsibilities">Responsibilities</label>
+                            <textarea id="jobResponsibilities"
+                                placeholder="Enter job responsibilities..."></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="jobRequirements">Requirements</label>
+                            <textarea id="jobRequirements"
+                                placeholder="Enter candidate requirements..."></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="jobSkills">Required Skills <span>*</span></label>
+                            <input type="text" id="jobSkills"
+                                placeholder="HTML, CSS, JavaScript, React" required>
+                            <small>Separate skills using commas.</small>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- ACTIONS -->
+                <div class="post-job-actions">
+
+                    <button type="reset" class="cancel-btn">
+                        Clear Form
+                    </button>
+
+                    <button type="submit" class="publish-btn">
+                        Publish Job
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+
+    </main>
+
+    <footer class="hr-footer">
+        <p>© <span id="postJobYear"></span> FindJob. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/post-job.js"></script>
+
+</body>
+</html>

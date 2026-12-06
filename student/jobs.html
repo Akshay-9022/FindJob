@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find Jobs | FindJob</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/student.css">
+    <link rel="stylesheet" href="../assets/css/jobs.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="student-jobs-page">
+
+    <!-- Header -->
+    <header class="jobs-header">
+
+        <div class="jobs-header-container">
+
+            <a href="../index.html" class="jobs-logo">
+                <i class="fa-solid fa-briefcase"></i>
+                Find<span>Job</span>
+            </a>
+
+            <nav class="jobs-navigation">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="jobs.html" class="active">Find Jobs</a>
+                <a href="my-applications.html">My Applications</a>
+                <a href="interview.html">My Interviews</a>
+            </nav>
+
+            <div class="jobs-header-user">
+
+                <a href="profile.html" class="jobs-profile-link">
+                    <i class="fa-regular fa-user"></i>
+                    <span id="jobsStudentName">My Profile</span>
+                </a>
+
+               <button id="jobsLogout" type="button">
+    <i class="fas fa-sign-out-alt"></i> Logout
+</button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- Page Heading -->
+    <section class="jobs-page-banner">
+
+        <div class="jobs-banner-content">
+            <span>YOUR NEXT CAREER STARTS HERE</span>
+
+            <h1>Find Your Dream Job</h1>
+
+            <p>
+                Discover opportunities from top companies and
+                take the next step in your career.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- Main Content -->
+    <main class="jobs-main-container">
+
+        <!-- Search Section -->
+        <section class="job-search-section">
+
+            <form id="jobSearchForm" class="job-search-form">
+
+                <div class="job-search-input">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="jobKeyword"
+                        placeholder="Job title, skills or company"
+                    >
+                </div>
+
+                <div class="job-search-input">
+                    <i class="fa-solid fa-location-dot"></i>
+
+                    <input
+                        type="text"
+                        id="jobLocation"
+                        placeholder="Enter city or location"
+                    >
+                </div>
+
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    Search Jobs
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Results Heading -->
+        <div class="jobs-results-heading">
+
+            <div>
+                <h2>Explore Available Jobs</h2>
+                <p>Find opportunities matching your skills and interests.</p>
+            </div>
+
+            <div class="jobs-result-count">
+                <span id="jobResultCount">0</span> Jobs Found
+            </div>
+
+        </div>
+
+
+        <!-- Jobs Layout -->
+        <div class="jobs-layout">
+
+            <!-- Filters Sidebar -->
+            <aside class="jobs-filter-sidebar" id="jobsFilterSidebar">
+
+                <div class="filter-heading">
+                    <h3>
+                        <i class="fa-solid fa-sliders"></i>
+                        Filters
+                    </h3>
+
+                    <button type="button" id="clearJobFilters">
+                        Clear All
+                    </button>
+                </div>
+
+
+                <!-- Category -->
+                <div class="filter-group">
+
+                    <h4>Job Category</h4>
+
+                    <select id="filterCategory">
+                        <option value="">All Categories</option>
+                        <option value="IT & Software">IT & Software</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Software Testing">Software Testing</option>
+                        <option value="Data Science">Data Science</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+                        <option value="Design">Design</option>
+                        <option value="Business">Business</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Job Type -->
+                <div class="filter-group">
+
+                    <h4>Job Type</h4>
+
+                    <label>
+                        <input type="checkbox" name="jobType" value="Full Time">
+                        Full Time
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="jobType" value="Part Time">
+                        Part Time
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="jobType" value="Internship">
+                        Internship
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="jobType" value="Contract">
+                        Contract
+                    </label>
+
+                </div>
+
+
+                <!-- Work Mode -->
+                <div class="filter-group">
+
+                    <h4>Work Mode</h4>
+
+                    <label>
+                        <input type="checkbox" name="workMode" value="Remote">
+                        Remote
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="workMode" value="Hybrid">
+                        Hybrid
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="workMode" value="On-site">
+                        On-site
+                    </label>
+
+                </div>
+
+
+                <!-- Experience -->
+                <div class="filter-group">
+
+                    <h4>Experience</h4>
+
+                    <select id="filterExperience">
+                        <option value="">Any Experience</option>
+                        <option value="Fresher">Fresher</option>
+                        <option value="0-1 Years">0-1 Years</option>
+                        <option value="1-2 Years">1-2 Years</option>
+                        <option value="2-3 Years">2-3 Years</option>
+                        <option value="3+ Years">3+ Years</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Salary -->
+                <div class="filter-group">
+
+                    <h4>Minimum Salary</h4>
+
+                    <select id="filterSalary">
+                        <option value="">Any Salary</option>
+                        <option value="15000">₹15,000 / month</option>
+                        <option value="20000">₹20,000 / month</option>
+                        <option value="30000">₹30,000 / month</option>
+                        <option value="40000">₹40,000 / month</option>
+                        <option value="50000">₹50,000 / month</option>
+                    </select>
+
+                </div>
+
+
+                <button type="button" class="apply-filter-btn" id="applyFilters">
+                    Apply Filters
+                </button>
+
+            </aside>
+
+
+            <!-- Job Results -->
+            <section class="jobs-results-section">
+
+                <div class="jobs-mobile-filter">
+
+                    <button type="button" id="mobileFilterToggle">
+                        <i class="fa-solid fa-sliders"></i>
+                        Filters
+                    </button>
+
+                    <select id="sortJobs">
+                        <option value="latest">Latest Jobs</option>
+                        <option value="salary-high">Salary: High to Low</option>
+                        <option value="salary-low">Salary: Low to High</option>
+                    </select>
+
+                </div>
+
+
+                <!-- Job Cards -->
+                <div class="jobs-list" id="jobsList">
+
+                    <div class="jobs-loading">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Loading jobs...</p>
+                    </div>
+
+                </div>
+
+
+                <!-- No Jobs -->
+                <div class="no-jobs-found" id="noJobsFound" hidden>
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <h3>No Jobs Found</h3>
+
+                    <p>
+                        Try changing your search keywords or filters
+                        to find more opportunities.
+                    </p>
+
+                    <button type="button" id="resetSearch">
+                        Reset Search
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="jobs-footer">
+        <p>© 2026 FindJob. All rights reserved.</p>
+        <p>Connecting Talent With Opportunity.</p>
+    </footer>
+
+
+    <!-- JavaScript -->
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/jobs.js"></script>
+
+</body>
+</html>

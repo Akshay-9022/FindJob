@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Interviews | FindJob</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/student.css">
+    <link rel="stylesheet" href="../assets/css/interview.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+
+<header class="jobs-header">
+    <div class="jobs-header-container">
+
+        <a href="dashboard.html" class="jobs-logo">
+            <i class="fas fa-briefcase"></i>
+            Find<span>Job</span>
+        </a>
+
+        <nav class="jobs-navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="jobs.html">Find Jobs</a>
+            <a href="my-applications.html">My Applications</a>
+            <a href="application-status.html">Application Status</a>
+            <a href="interview.html" class="active">My Interviews</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+
+        <div class="jobs-user-menu">
+            <span id="interviewStudentName">Student</span>
+
+            <button type="button" id="interviewLogout" class="jobs-logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- PAGE BANNER -->
+<section class="interview-banner">
+
+    <div class="interview-banner-content">
+
+        <span>STUDENT DASHBOARD</span>
+
+        <h1>My Interviews</h1>
+
+        <p>
+            Manage your scheduled interviews and stay prepared
+            for your next career opportunity.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- MAIN CONTAINER -->
+<main class="interview-main-container">
+
+
+    <!-- INTERVIEW STATISTICS -->
+    <section class="interview-stats">
+
+        <div class="interview-stat-card">
+
+            <div class="interview-stat-icon interview-total-icon">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <div>
+                <p>Total Interviews</p>
+                <h2 id="totalInterviews">0</h2>
+            </div>
+
+        </div>
+
+
+        <div class="interview-stat-card">
+
+            <div class="interview-stat-icon interview-upcoming-icon">
+                <i class="fa-solid fa-clock"></i>
+            </div>
+
+            <div>
+                <p>Upcoming</p>
+                <h2 id="upcomingInterviews">0</h2>
+            </div>
+
+        </div>
+
+
+        <div class="interview-stat-card">
+
+            <div class="interview-stat-icon interview-completed-icon">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <p>Completed</p>
+                <h2 id="completedInterviews">0</h2>
+            </div>
+
+        </div>
+
+
+        <div class="interview-stat-card">
+
+            <div class="interview-stat-icon interview-cancelled-icon">
+                <i class="fa-solid fa-calendar-xmark"></i>
+            </div>
+
+            <div>
+                <p>Cancelled</p>
+                <h2 id="cancelledInterviews">0</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERVIEW SECTION -->
+    <section class="my-interviews-section">
+
+        <div class="interview-section-heading">
+
+            <div>
+                <h2>Interview Schedule</h2>
+
+                <p>
+                    View your interview details and meeting information.
+                </p>
+            </div>
+
+            <a href="my-applications.html" class="interview-applications-btn">
+                <i class="fa-solid fa-file-lines"></i>
+                My Applications
+            </a>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+        <div class="interview-toolbar">
+
+            <div class="interview-search">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="interviewSearch"
+                    placeholder="Search job or company..."
+                >
+
+            </div>
+
+
+            <select id="interviewFilter">
+
+                <option value="all">All Interviews</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="completed">Completed</option>
+                <option value="cancelled">Cancelled</option>
+
+            </select>
+
+
+            <select id="interviewSort">
+
+                <option value="soonest">Soonest First</option>
+                <option value="latest">Latest First</option>
+
+            </select>
+
+        </div>
+
+
+        <!-- RESULT COUNT -->
+        <div class="interview-result-heading">
+
+            <span id="interviewResultCount">
+                Showing 0 interviews
+            </span>
+
+        </div>
+
+
+        <!-- INTERVIEW LIST -->
+        <div id="interviewList" class="interview-list">
+        </div>
+
+
+        <!-- EMPTY STATE -->
+        <div id="noInterviewsFound" class="no-interviews-found" hidden>
+
+            <div class="no-interviews-icon">
+                <i class="fa-regular fa-calendar-xmark"></i>
+            </div>
+
+            <h3>No Interviews Scheduled</h3>
+
+            <p>
+                You don't have any scheduled interviews yet.
+                When HR schedules an interview, it will appear here.
+            </p>
+
+            <a href="jobs.html" class="explore-jobs-btn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                Explore Jobs
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTERVIEW TIPS -->
+    <section class="interview-tips-section">
+
+        <div class="interview-tips-heading">
+
+            <div class="interview-tips-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+
+            <div>
+                <h2>Interview Preparation Tips</h2>
+
+                <p>
+                    Prepare yourself before attending an interview.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="interview-tips-grid">
+
+            <div class="interview-tip-card">
+
+                <i class="fa-solid fa-file-pdf"></i>
+
+                <h3>Update Your Resume</h3>
+
+                <p>
+                    Keep your latest resume ready before the interview.
+                </p>
+
+            </div>
+
+
+            <div class="interview-tip-card">
+
+                <i class="fa-solid fa-building"></i>
+
+                <h3>Research Company</h3>
+
+                <p>
+                    Learn about the company and the job role.
+                </p>
+
+            </div>
+
+
+            <div class="interview-tip-card">
+
+                <i class="fa-solid fa-clock"></i>
+
+                <h3>Be On Time</h3>
+
+                <p>
+                    Join online interviews or reach the venue on time.
+                </p>
+
+            </div>
+
+
+            <div class="interview-tip-card">
+
+                <i class="fa-solid fa-comments"></i>
+
+                <h3>Practice Questions</h3>
+
+                <p>
+                    Prepare answers for common interview questions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="jobs-footer">
+
+    <p>
+        © <span id="currentYear"></span> FindJob.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/interview.js"></script>
+
+</body>
+</html>

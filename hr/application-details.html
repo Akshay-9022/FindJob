@@ -1,0 +1,642 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Details | FindJob HR</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/hr.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fc;
+            color: #18243a;
+            font-family: Arial, sans-serif;
+        }
+
+        .details-container {
+            width: min(1100px, 94%);
+            margin: 35px auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #1757c2;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            margin: 0 0 8px;
+            font-size: 28px;
+        }
+
+        .page-heading p {
+            margin: 0;
+            color: #718096;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1.7fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+
+        .details-card {
+            background: #fff;
+            border: 1px solid #e7ebf3;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(20, 40, 80, .035);
+        }
+
+        .card-heading {
+            font-size: 18px;
+            margin: 0 0 20px;
+            padding-bottom: 13px;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .student-profile {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+        }
+
+        .student-avatar {
+            width: 65px;
+            height: 65px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: #e8f0ff;
+            color: #1757c2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .student-profile h2 {
+            margin: 0 0 7px;
+            font-size: 21px;
+        }
+
+        .student-profile p {
+            margin: 0;
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .info-item label {
+            display: block;
+            color: #718096;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .info-item p {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .job-box {
+            background: #f7f9fd;
+            border-radius: 9px;
+            padding: 17px;
+        }
+
+        .job-box h3 {
+            margin: 0 0 8px;
+            color: #1757c2;
+            font-size: 19px;
+        }
+
+        .job-box p {
+            color: #718096;
+            margin: 5px 0;
+            font-size: 14px;
+        }
+
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+        }
+
+        .skill-tag {
+            background: #e8f0ff;
+            color: #1757c2;
+            border-radius: 20px;
+            padding: 8px 13px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .cover-letter {
+            color: #4b5870;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #fff4d8;
+            color: #a66a00;
+        }
+
+        .status-shortlisted {
+            background: #e8f0ff;
+            color: #1757c2;
+        }
+
+        .status-rejected {
+            background: #ffe8e8;
+            color: #c62828;
+        }
+
+        .status-accepted {
+            background: #e4f7ed;
+            color: #18794e;
+        }
+
+        .status-interview {
+            background: #f0eaff;
+            color: #6941c6;
+        }
+
+        .decision-buttons {
+            display: grid;
+            gap: 11px;
+            margin-top: 20px;
+        }
+
+        .decision-btn {
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .shortlist-btn {
+            background: #1757c2;
+            color: white;
+        }
+
+        .accept-btn {
+            background: #e4f7ed;
+            color: #18794e;
+        }
+
+        .reject-btn {
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+        .interview-btn {
+            background: #182f55;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .decision-btn:hover,
+        .interview-btn:hover {
+            opacity: .85;
+        }
+
+        .remarks-box {
+            width: 100%;
+            min-height: 105px;
+            padding: 12px;
+            border: 1px solid #dce2ed;
+            border-radius: 8px;
+            resize: vertical;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .remarks-box:focus {
+            border-color: #2563eb;
+        }
+
+        .save-remarks {
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px;
+            border: none;
+            background: #1757c2;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .details-message {
+            display: none;
+            padding: 12px 15px;
+            margin-bottom: 18px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .not-found {
+            display: none;
+            background: #fff;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #e7ebf3;
+        }
+
+        .not-found a {
+            color: #1757c2;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .resume-link {
+            display: inline-block;
+            color: #1757c2;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 800px) {
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .details-container {
+                margin: 23px auto;
+            }
+
+            .details-card {
+                padding: 18px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .student-profile {
+                align-items: flex-start;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HR Header -->
+    <header class="hr-header">
+        <div class="hr-header-container">
+
+            <a href="dashboard.html" class="hr-logo">
+                Find<span>Job</span>
+            </a>
+
+            <nav class="hr-navigation">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="post-job.html">Post Job</a>
+                <a href="manage-jobs.html">Manage Jobs</a>
+                <a href="applications.html" class="active">Applications</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="hr-user-menu">
+                <span id="detailsHRName">HR</span>
+                <button class="hr-logout-btn" id="detailsLogout">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="details-container">
+
+        <a href="applications.html" class="back-link">
+            ← Back to Applications
+        </a>
+
+        <section class="page-heading">
+            <h1>Application Details</h1>
+            <p>Review student information and make your recruitment decision.</p>
+        </section>
+
+        <div id="detailsMessage" class="details-message"></div>
+
+        <section id="applicationNotFound" class="not-found">
+            <h2>Application Not Found</h2>
+            <p>This application does not exist or you don't have permission to view it.</p>
+            <a href="applications.html">Go Back to Applications</a>
+        </section>
+
+        <div id="applicationDetailsContent" style="display:none;">
+
+            <div class="details-grid">
+
+                <!-- LEFT COLUMN -->
+                <div>
+
+                    <!-- Student Information -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Student Information</h2>
+
+                        <div class="student-profile">
+                            <div class="student-avatar" id="studentInitial">S</div>
+
+                            <div>
+                                <h2 id="studentName">Student Name</h2>
+                                <p id="studentEmail">Email Address</p>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <!-- Contact Details -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Contact Details</h2>
+
+                        <div class="info-grid">
+
+                            <div class="info-item">
+                                <label>Full Name</label>
+                                <p id="detailStudentName">-</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Email Address</label>
+                                <p id="detailStudentEmail">-</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Phone Number</label>
+                                <p id="detailStudentPhone">-</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Location</label>
+                                <p id="detailStudentLocation">-</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Education -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Education Details</h2>
+
+                        <div class="info-grid">
+
+                            <div class="info-item">
+                                <label>Qualification</label>
+                                <p id="detailEducation">-</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>College / University</label>
+                                <p id="detailCollege">-</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Passing Year</label>
+                                <p id="detailPassingYear">-</p>
+                            </div>
+
+                            <div class="info-item">
+                                <label>Percentage</label>
+                                <p id="detailPercentage">-</p>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Skills -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Skills</h2>
+
+                        <div id="studentSkills" class="skills-list">
+                            <p>Skills not provided.</p>
+                        </div>
+
+                    </section>
+
+                    <!-- Experience and Summary -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Experience & Profile Summary</h2>
+
+                        <div class="info-item">
+                            <label>Experience</label>
+                            <p id="detailExperience">-</p>
+                        </div>
+
+                        <br>
+
+                        <div class="info-item">
+                            <label>Profile Summary</label>
+                            <p id="detailSummary">-</p>
+                        </div>
+
+                    </section>
+
+                    <!-- Resume -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Resume</h2>
+
+                        <div id="studentResume">
+                            <p>Resume not uploaded.</p>
+                        </div>
+
+                    </section>
+
+                    <!-- Cover Letter -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Cover Letter / Message</h2>
+
+                        <div id="studentCoverLetter" class="cover-letter">
+                            No cover letter provided.
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <aside>
+
+                    <!-- Applied Job -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Applied Job</h2>
+
+                        <div class="job-box">
+                            <h3 id="detailJobTitle">Job Title</h3>
+                            <p id="detailCompany">Company</p>
+                            <p id="detailJobLocation">Location</p>
+                            <p id="detailJobType">Job Type</p>
+                            <p id="detailJobSalary">Salary</p>
+                        </div>
+
+                        <br>
+
+                        <div class="info-item">
+                            <label>Application ID</label>
+                            <p id="detailApplicationId">-</p>
+                        </div>
+
+                        <br>
+
+                        <div class="info-item">
+                            <label>Applied Date</label>
+                            <p id="detailAppliedDate">-</p>
+                        </div>
+
+                    </section>
+
+                    <!-- Application Status -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">Application Status</h2>
+
+                        <span id="detailApplicationStatus" class="status-badge status-pending">
+                            Pending
+                        </span>
+
+                        <div class="decision-buttons">
+
+                            <button
+                                type="button"
+                                class="decision-btn shortlist-btn"
+                                id="detailShortlistBtn"
+                            >
+                                Shortlist Student
+                            </button>
+
+                            <button
+                                type="button"
+                                class="decision-btn accept-btn"
+                                id="detailAcceptBtn"
+                            >
+                                Accept Application
+                            </button>
+
+                            <button
+                                type="button"
+                                class="decision-btn reject-btn"
+                                id="detailRejectBtn"
+                            >
+                                Reject Application
+                            </button>
+
+                            <a
+                                href="#"
+                                class="interview-btn"
+                                id="scheduleInterviewLink"
+                            >
+                                Schedule Interview
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                    <!-- HR Remarks -->
+                    <section class="details-card">
+
+                        <h2 class="card-heading">HR Remarks</h2>
+
+                        <textarea
+                            id="hrRemarksInput"
+                            class="remarks-box"
+                            placeholder="Write notes or feedback about this student..."
+                        ></textarea>
+
+                        <button
+                            type="button"
+                            id="saveHRRemarks"
+                            class="save-remarks"
+                        >
+                            Save Remarks
+                        </button>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="hr-footer">
+        <p>© <span id="detailsYear"></span> FindJob. All Rights Reserved.</p>
+    </footer>
+
+  <script src="../assets/js/auth.js"></script>
+<script src="../assets/js/email.js"></script>
+<script src="../assets/js/hr-application-details.js"></script>  
+
+</body>
+</html>

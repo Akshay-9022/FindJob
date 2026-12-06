@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | FindJob</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Header -->
+    <header class="auth-header">
+        <div class="container auth-nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                Find<span>Job</span>
+            </a>
+
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i> Back to Home
+            </a>
+        </div>
+    </header>
+
+    <!-- Registration Section -->
+    <main class="auth-main">
+        <div class="auth-wrapper">
+
+            <!-- Left Banner -->
+            <div class="auth-banner">
+                <div class="auth-banner-content">
+                    <span class="banner-tag">START YOUR JOURNEY</span>
+
+                    <h1>Build Your Future With FindJob</h1>
+
+                    <p>
+                        Create your account and connect with opportunities.
+                        Find the right talent or discover your dream job.
+                    </p>
+
+                    <div class="auth-feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Explore thousands of job opportunities</span>
+                    </div>
+
+                    <div class="auth-feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Track your job applications</span>
+                    </div>
+
+                    <div class="auth-feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <span>Connect with top companies</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="auth-form-container">
+
+                <div class="auth-form-heading">
+                    <span class="form-small-title">JOIN FINDJOB</span>
+                    <h2>Create Account</h2>
+                    <p>Enter your details to get started.</p>
+                </div>
+
+                <form id="registerForm">
+
+                    <!-- Role Selection -->
+                    <div class="form-group">
+                        <label>I want to register as</label>
+
+                        <div class="role-selection">
+
+                            <label class="role-option active" id="studentRoleOption">
+                                <input type="radio" name="role" value="student" checked>
+                                <i class="fa-solid fa-user-graduate"></i>
+                                <span>Student</span>
+                            </label>
+
+                            <label class="role-option" id="hrRoleOption">
+                                <input type="radio" name="role" value="hr">
+                                <i class="fa-solid fa-building"></i>
+                                <span>HR / Recruiter</span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user"></i>
+                            <input
+                                type="text"
+                                id="registerName"
+                                placeholder="Enter your full name"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-envelope"></i>
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                placeholder="example@gmail.com"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Mobile -->
+                    <div class="form-group">
+                        <label for="registerPhone">Mobile Number</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-phone"></i>
+                            <input
+                                type="tel"
+                                id="registerPhone"
+                                placeholder="Enter 10 digit mobile number"
+                                maxlength="10"
+                                pattern="[6-9][0-9]{9}"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- HR Company Field -->
+                    <div class="form-group" id="companyField" hidden>
+                        <label for="companyName">Company Name</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-building"></i>
+                            <input
+                                type="text"
+                                id="companyName"
+                                placeholder="Enter your company name"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Student Education Field -->
+                    <div class="form-group" id="educationField">
+                        <label for="education">Education / Qualification</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <input
+                                type="text"
+                                id="education"
+                                placeholder="Example: BCA, MCA, B.Tech"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                placeholder="Create password"
+                                minlength="6"
+                                required
+                            >
+                            <button type="button" class="password-toggle" id="toggleRegisterPassword">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-lock"></i>
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Re-enter password"
+                                minlength="6"
+                                required
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="register-terms">
+                        <label>
+                            <input type="checkbox" id="termsAccepted" required>
+                            <span>
+                                I agree to the
+                                <a href="#">Terms & Conditions</a>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Message -->
+                    <div id="registerMessage" class="auth-message"></div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="auth-submit">
+                        Create Account
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+                <p class="register-text">
+                    Already have an account?
+                    <a href="login.html">Login Now</a>
+                </p>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="auth-footer">
+        <p>© 2026 FindJob. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/register.js"></script>
+
+</body>
+</html>

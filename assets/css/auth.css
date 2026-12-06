@@ -1,0 +1,684 @@
+
+/* =====================================
+   FIND JOB - AUTHENTICATION CSS
+===================================== */
+
+.auth-page {
+    min-height: 100vh;
+    background: #F5F8FF;
+    font-family: 'Inter', sans-serif;
+}
+
+/* HEADER */
+
+.auth-header {
+    height: 75px;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E5EAF2;
+    display: flex;
+    align-items: center;
+}
+
+.auth-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.back-home {
+    color: #275DF5;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.back-home i {
+    margin-right: 7px;
+}
+
+/* MAIN SECTION */
+
+.auth-main {
+    min-height: calc(100vh - 140px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 20px;
+}
+
+.auth-wrapper {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 600px;
+    background: #FFFFFF;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 15px 55px rgba(23, 43, 77, 0.09);
+}
+
+/* LEFT BANNER */
+
+.auth-banner {
+    background: linear-gradient(
+        145deg,
+        #1748D5,
+        #3975FF
+    );
+
+    padding: 55px 40px;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 9px 15px;
+    border-radius: 25px;
+    font-size: 11px;
+    font-weight: 700;
+    width: fit-content;
+    margin-bottom: 22px;
+}
+
+.auth-banner h1 {
+    font-size: 37px;
+    line-height: 1.25;
+    font-weight: 800;
+    margin-bottom: 17px;
+    letter-spacing: -1px;
+}
+
+.auth-banner h1 span {
+    color: #C6D8FF;
+    display: block;
+}
+
+.auth-banner > p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #E2EBFF;
+    margin-bottom: 25px;
+}
+
+.auth-banner img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.banner-points {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.banner-points p {
+    font-size: 12px;
+    color: #FFFFFF;
+}
+
+.banner-points i {
+    color: #B9FFD7;
+    margin-right: 8px;
+}
+
+/* RIGHT FORM */
+
+.auth-form-container {
+    padding: 55px 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-form-heading {
+    margin-bottom: 30px;
+}
+
+.auth-form-heading h2 {
+    font-size: 27px;
+    font-weight: 800;
+    color: #172B4D;
+    margin-bottom: 8px;
+}
+
+.auth-form-heading p {
+    color: #6B778C;
+    font-size: 13px;
+}
+
+/* ROLE SELECTION */
+
+.form-label {
+    display: block;
+    font-size: 12px;
+    color: #344563;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.role-selection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.role-option {
+    border: 1px solid #E5EAF2;
+    padding: 14px 8px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    color: #52647A;
+    transition: 0.3s;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.role-option input {
+    display: none;
+}
+
+.role-option i {
+    font-size: 18px;
+}
+
+.role-option.active {
+    border-color: #275DF5;
+    background: #EEF3FF;
+    color: #275DF5;
+}
+
+.role-option:hover {
+    border-color: #275DF5;
+}
+
+/* INPUT FIELDS */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.input-wrapper {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    border: 1px solid #E5EAF2;
+    border-radius: 8px;
+    padding: 0 14px;
+    transition: 0.3s;
+}
+
+.input-wrapper:focus-within {
+    border-color: #275DF5;
+    box-shadow: 0 0 0 3px rgba(39, 93, 245, 0.08);
+}
+
+.input-wrapper > i {
+    color: #8492A6;
+    font-size: 14px;
+}
+
+.input-wrapper input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 0 12px;
+    color: #172B4D;
+    font-size: 12px;
+    background: transparent;
+}
+
+.input-wrapper input::placeholder {
+    color: #AAB4C3;
+}
+
+.password-toggle {
+    background: none;
+    border: none;
+    color: #8492A6;
+    font-size: 14px;
+    padding: 5px;
+}
+
+/* REMEMBER AND FORGOT */
+
+.form-extra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 5px 0 25px;
+}
+
+.remember-option {
+    font-size: 11px;
+    color: #6B778C;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.remember-option input {
+    accent-color: #275DF5;
+}
+
+.form-extra a {
+    color: #275DF5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* LOGIN BUTTON */
+
+.auth-submit {
+    width: 100%;
+    height: 49px;
+    background: #275DF5;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.auth-submit i {
+    margin-left: 8px;
+}
+
+.auth-submit:hover {
+    background: #1748D5;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(39, 93, 245, 0.2);
+}
+
+/* MESSAGE */
+
+.auth-message {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 12px;
+    display: none;
+}
+
+.auth-message.success {
+    display: block;
+    background: #E7F8EF;
+    color: #13834E;
+}
+
+.auth-message.error {
+    display: block;
+    background: #FFF0F0;
+    color: #D93030;
+}
+
+/* DIVIDER */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    color: #AAB4C3;
+    font-size: 11px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #E5EAF2;
+}
+
+/* REGISTER */
+
+.register-text {
+    text-align: center;
+    font-size: 12px;
+    color: #6B778C;
+}
+
+.register-text a {
+    color: #275DF5;
+    font-weight: 800;
+}
+
+/* FOOTER */
+
+.auth-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E5EAF2;
+    padding: 18px;
+    text-align: center;
+}
+
+.auth-footer p {
+    color: #8492A6;
+    font-size: 11px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 900px) {
+
+    .auth-wrapper {
+        max-width: 650px;
+        grid-template-columns: 1fr;
+    }
+
+    .auth-banner {
+        padding: 35px;
+    }
+
+    .auth-banner h1 {
+        font-size: 30px;
+    }
+
+    .auth-banner img {
+        height: 180px;
+    }
+
+    .auth-form-container {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .auth-header {
+        height: 65px;
+    }
+
+    .auth-main {
+        padding: 20px 12px;
+    }
+
+    .auth-wrapper {
+        border-radius: 12px;
+    }
+
+    .auth-banner {
+        padding: 28px 22px;
+    }
+
+    .auth-banner h1 {
+        font-size: 27px;
+    }
+
+    .auth-banner > p {
+        font-size: 12px;
+    }
+
+    .auth-banner img {
+        height: 145px;
+    }
+
+    .auth-form-container {
+        padding: 32px 22px;
+    }
+
+    .auth-form-heading h2 {
+        font-size: 23px;
+    }
+
+    .role-option {
+        font-size: 10px;
+        gap: 5px;
+    }
+
+    .back-home {
+        font-size: 11px;
+    }
+}
+
+/* =========================================
+   FINDJOB - REGISTRATION PAGE CSS
+========================================= */
+
+/* Registration form spacing */
+#registerForm {
+    width: 100%;
+}
+
+#registerForm .form-group {
+    margin-bottom: 17px;
+}
+
+/* Registration heading */
+.auth-form-heading .form-small-title {
+    display: inline-block;
+    color: #275df5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+/* Role selection */
+#registerForm .role-selection {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+#registerForm .role-option {
+    min-height: 65px;
+    padding: 13px 10px;
+    border: 1.5px solid #e1e7f0;
+    border-radius: 10px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#registerForm .role-option i {
+    color: #64748b;
+    font-size: 19px;
+}
+
+#registerForm .role-option span {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+#registerForm .role-option.active {
+    background: #f0f5ff;
+    border-color: #275df5;
+}
+
+#registerForm .role-option.active i,
+#registerForm .role-option.active span {
+    color: #275df5;
+}
+
+/* Radio button */
+#registerForm .role-option input {
+    display: none;
+}
+
+/* Input wrapper */
+#registerForm .input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+#registerForm .input-wrapper > i:first-child {
+    position: absolute;
+    left: 15px;
+    color: #8491a5;
+    font-size: 14px;
+    pointer-events: none;
+}
+
+#registerForm .input-wrapper input {
+    width: 100%;
+    height: 48px;
+    padding: 0 42px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #172b4d;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.25s ease;
+}
+
+#registerForm .input-wrapper input:focus {
+    border-color: #275df5;
+    box-shadow: 0 0 0 3px rgba(39, 93, 245, 0.09);
+}
+
+#registerForm .input-wrapper input::placeholder {
+    color: #a0aabc;
+}
+
+/* Password toggle */
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #8491a5;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Terms and conditions */
+.register-terms {
+    margin: 8px 0 17px;
+}
+
+.register-terms label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.register-terms input {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    accent-color: #275df5;
+    cursor: pointer;
+}
+
+.register-terms span {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.register-terms a {
+    color: #275df5;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Registration submit button */
+#registerForm .auth-submit {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 8px;
+    background: #275df5;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#registerForm .auth-submit:hover {
+    background: #1748d5;
+    transform: translateY(-2px);
+}
+
+#registerForm .auth-submit i {
+    margin-left: 8px;
+}
+
+/* Form messages */
+#registerMessage {
+    display: none;
+    padding: 11px 13px;
+    margin-bottom: 15px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#registerMessage.success {
+    display: block;
+    color: #147d45;
+    background: #eafaf1;
+    border: 1px solid #b9edce;
+}
+
+#registerMessage.error {
+    display: block;
+    color: #c62828;
+    background: #fff0f0;
+    border: 1px solid #ffcaca;
+}
+
+/* Hidden role-specific fields */
+#companyField[hidden],
+#educationField[hidden] {
+    display: none !important;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+
+    .auth-wrapper {
+        width: 100%;
+    }
+
+    #registerForm .role-selection {
+        gap: 8px;
+    }
+
+    #registerForm .role-option {
+        padding: 10px 5px;
+        min-height: 58px;
+    }
+
+    #registerForm .role-option span {
+        font-size: 12px;
+    }
+
+    #registerForm .input-wrapper input {
+        height: 46px;
+    }
+}

@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications | FindJob HR</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/hr.css">
+
+    
+</head>
+
+<body>
+
+    <!-- HR Header -->
+    <header class="hr-header">
+        <div class="hr-header-container">
+
+            <a href="dashboard.html" class="hr-logo">
+                Find<span>Job</span>
+            </a>
+
+            <nav class="hr-navigation">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="post-job.html">Post Job</a>
+                <a href="manage-jobs.html">Manage Jobs</a>
+                <a href="applications.html" class="active">Applications</a>
+                <a href="profile.html">Profile</a>
+            </nav>
+
+            <div class="hr-user-menu">
+                <span id="applicationsHRName">HR</span>
+                <button class="hr-logout-btn" id="applicationsLogout">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="applications-container">
+
+        <section class="page-heading">
+            <h1>Student Applications</h1>
+            <p>Review and manage applications received for your job postings.</p>
+        </section>
+
+        <div id="applicationsMessage" class="applications-message"></div>
+
+        <!-- Statistics -->
+        <section class="application-stats">
+
+            <div class="stat-box">
+                <p>Total Applications</p>
+                <h2 id="applicationsTotal">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>Pending Review</p>
+                <h2 id="applicationsPending">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>Shortlisted</p>
+                <h2 id="applicationsShortlisted">0</h2>
+            </div>
+
+            <div class="stat-box">
+                <p>Rejected</p>
+                <h2 id="applicationsRejected">0</h2>
+            </div>
+
+        </section>
+
+        <!-- Search and Filters -->
+        <section class="filter-panel">
+
+            <input
+                type="search"
+                id="applicationSearch"
+                placeholder="Search student name, email or job title..."
+            >
+
+            <select id="applicationJobFilter">
+                <option value="">All My Jobs</option>
+            </select>
+
+            <select id="applicationStatusFilter">
+                <option value="">All Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Accepted">Accepted</option>
+                <option value="Rejected">Rejected</option>
+                <option value="Interview Scheduled">Interview Scheduled</option>
+            </select>
+
+        </section>
+
+        <!-- Applications -->
+        <section id="hrApplicationsList" class="applications-list">
+            <!-- Applications will load through JavaScript -->
+        </section>
+
+        <section id="applicationsEmptyState" class="empty-state">
+            <h3>No Applications Found</h3>
+            <p>Applications for your job postings will appear here.</p>
+        </section>
+
+    </main>
+
+    <footer class="hr-footer">
+        <p>© <span id="applicationsYear"></span> FindJob. All Rights Reserved.</p>
+    </footer>
+
+    <script src="../assets/js/auth.js"></script>
+<script src="../assets/js/email.js"></script>
+<script src="../assets/js/hr-applications.js"></script>
+<link rel="stylesheet" href="../assets/css/hr-applications.css">
+</body>
+</html>

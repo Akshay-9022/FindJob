@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Applications | FindJob</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/student.css">
+    <link rel="stylesheet" href="../assets/css/jobs.css">
+    <link rel="stylesheet" href="../assets/css/my-applications.css">
+</head>
+
+<body class="student-jobs-page">
+
+    <!-- HEADER -->
+    <header class="jobs-header">
+        <div class="jobs-header-container">
+
+            <a href="../index.html" class="jobs-logo">
+                <i class="fas fa-briefcase"></i>
+                Find<span>Job</span>
+            </a>
+
+            <nav class="jobs-navigation">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="jobs.html">Find Jobs</a>
+                <a href="my-applications.html" class="active">My Applications</a>
+                <a href="interview.html">My Interviews</a>
+            </nav>
+
+            <div class="jobs-header-actions">
+
+                <a href="profile.html" class="jobs-profile-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="applicationsStudentName">Student</span>
+                </a>
+
+                <button type="button" id="applicationsLogout" class="jobs-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+    <!-- PAGE BANNER -->
+    <section class="applications-banner">
+        <div class="applications-banner-content">
+
+            <span>STUDENT DASHBOARD</span>
+
+            <h1>My Applications</h1>
+
+            <p>
+                Track your job applications and stay updated on your career journey.
+            </p>
+
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="applications-container">
+
+        <!-- SUMMARY CARDS -->
+        <section class="application-stats">
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon total-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+
+                <div>
+                    <span>Total Applications</span>
+                    <h2 id="totalMyApplications">0</h2>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon pending-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <h2 id="pendingMyApplications">0</h2>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon shortlisted-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+
+                <div>
+                    <span>Shortlisted</span>
+                    <h2 id="shortlistedMyApplications">0</h2>
+                </div>
+            </div>
+
+            <div class="application-stat-card">
+                <div class="application-stat-icon rejected-icon">
+                    <i class="fas fa-times-circle"></i>
+                </div>
+
+                <div>
+                    <span>Rejected</span>
+                    <h2 id="rejectedMyApplications">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- APPLICATION LIST -->
+        <section class="my-applications-section">
+
+            <div class="applications-section-heading">
+
+                <div>
+                    <h2>Applied Jobs</h2>
+                    <p>Manage and track all your submitted applications.</p>
+                </div>
+
+                <a href="jobs.html" class="browse-more-jobs">
+                    <i class="fas fa-search"></i>
+                    Browse More Jobs
+                </a>
+
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <div class="applications-toolbar">
+
+                <div class="applications-search">
+                    <i class="fas fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="applicationSearch"
+                        placeholder="Search by job title or company..."
+                    >
+                </div>
+
+                <div class="applications-filter">
+
+                    <select id="applicationStatusFilter">
+                        <option value="">All Applications</option>
+                        <option value="pending">Pending</option>
+                        <option value="under review">Under Review</option>
+                        <option value="shortlisted">Shortlisted</option>
+                        <option value="selected">Selected</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+
+                </div>
+
+                <select id="applicationSort">
+                    <option value="latest">Latest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+
+            </div>
+
+            <!-- RESULTS -->
+            <div class="applications-results-heading">
+                <span id="applicationsResultCount">0 Applications Found</span>
+            </div>
+
+            <div id="myApplicationsList" class="my-applications-list">
+                <!-- Application cards rendered by JavaScript -->
+            </div>
+
+            <!-- EMPTY STATE -->
+            <div id="noApplicationsFound" class="no-applications-found" hidden>
+
+                <div class="no-applications-icon">
+                    <i class="fas fa-folder-open"></i>
+                </div>
+
+                <h3>No Applications Found</h3>
+
+                <p>
+                    You haven't applied to any jobs matching your search.
+                </p>
+
+                <a href="jobs.html" class="browse-jobs-empty-btn">
+                    Explore Jobs
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="job-details-footer">
+
+        <div class="job-details-footer-content">
+
+            <a href="../index.html" class="jobs-logo">
+                <i class="fas fa-briefcase"></i>
+                Find<span>Job</span>
+            </a>
+
+            <p>
+                Find the right opportunity. Build your future with FindJob.
+            </p>
+
+            <span>
+                &copy; <span id="currentYear"></span> FindJob. All Rights Reserved.
+            </span>
+
+        </div>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/applications.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,381 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Status | FindJob</title>
+
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/student.css">
+    <link rel="stylesheet" href="../assets/css/application-status.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+
+<header class="jobs-header">
+    <div class="jobs-header-container">
+
+        <a href="dashboard.html" class="jobs-logo">
+            <i class="fas fa-briefcase"></i>
+            Find<span>Job</span>
+        </a>
+
+        <nav class="jobs-navigation">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="jobs.html">Find Jobs</a>
+            <a href="my-applications.html">My Applications</a>
+            <a href="application-status.html" class="active">Application Status</a>
+            <a href="interview.html">My Interviews</a>
+            <a href="profile.html">My Profile</a>
+        </nav>
+
+        <div class="jobs-user-menu">
+            <span id="statusStudentName">Student</span>
+
+            <button type="button" id="statusLogout" class="jobs-logout-btn">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </button>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- PAGE BANNER -->
+<section class="status-page-banner">
+    <div class="status-banner-content">
+
+        <span>STUDENT DASHBOARD</span>
+
+        <h1>Track Your Applications</h1>
+
+        <p>
+            Stay updated with your job application progress.
+            Check every stage of your recruitment journey.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- MAIN CONTENT -->
+<main class="status-main-container">
+
+    <!-- SUMMARY -->
+    <section class="status-summary">
+
+        <div class="status-summary-card">
+            <div class="summary-icon summary-total">
+                <i class="fa-solid fa-file-lines"></i>
+            </div>
+
+            <div>
+                <p>Total Applications</p>
+                <h2 id="statusTotalCount">0</h2>
+            </div>
+        </div>
+
+
+        <div class="status-summary-card">
+            <div class="summary-icon summary-progress">
+                <i class="fa-solid fa-spinner"></i>
+            </div>
+
+            <div>
+                <p>In Progress</p>
+                <h2 id="statusProgressCount">0</h2>
+            </div>
+        </div>
+
+
+        <div class="status-summary-card">
+            <div class="summary-icon summary-success">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <div>
+                <p>Selected</p>
+                <h2 id="statusSelectedCount">0</h2>
+            </div>
+        </div>
+
+
+        <div class="status-summary-card">
+            <div class="summary-icon summary-rejected">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </div>
+
+            <div>
+                <p>Rejected</p>
+                <h2 id="statusRejectedCount">0</h2>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- APPLICATION TRACKING -->
+    <section class="tracking-section">
+
+        <div class="tracking-heading">
+            <div>
+                <h2>Application Tracking</h2>
+                <p>Select an application to view its recruitment progress.</p>
+            </div>
+
+            <a href="my-applications.html" class="back-applications-btn">
+                <i class="fa-solid fa-arrow-left"></i>
+                My Applications
+            </a>
+        </div>
+
+
+        <div class="tracking-layout">
+
+            <!-- APPLICATION LIST -->
+            <aside class="tracking-sidebar">
+
+                <div class="tracking-sidebar-heading">
+                    <h3>Your Applications</h3>
+                    <span id="trackingListCount">0</span>
+                </div>
+
+                <div id="trackingApplicationsList"
+                     class="tracking-applications-list">
+                </div>
+
+                <div id="trackingEmptyList" class="tracking-empty-list" hidden>
+                    <i class="fa-regular fa-folder-open"></i>
+                    <p>No applications found.</p>
+
+                    <a href="jobs.html">Explore Jobs</a>
+                </div>
+
+            </aside>
+
+
+            <!-- SELECTED APPLICATION DETAILS -->
+            <div class="tracking-details" id="trackingDetails">
+
+                <div class="tracking-details-header">
+
+                    <div class="tracking-company-logo" id="trackingCompanyLogo">
+                        C
+                    </div>
+
+                    <div class="tracking-job-info">
+
+                        <h2 id="trackingJobTitle">Select an Application</h2>
+
+                        <p id="trackingCompanyName">
+                            Choose an application from the left side.
+                        </p>
+
+                        <div class="tracking-meta">
+                            <span id="trackingAppliedDate">
+                                <i class="fa-regular fa-calendar"></i>
+                                Applied Date
+                            </span>
+
+                            <span id="trackingApplicationId">
+                                <i class="fa-solid fa-hashtag"></i>
+                                Application ID
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CURRENT STATUS -->
+                <div class="current-status-box">
+
+                    <div>
+                        <span>Current Application Status</span>
+                        <h3 id="trackingCurrentStatus">Pending</h3>
+                    </div>
+
+                    <span id="trackingStatusBadge"
+                          class="tracking-status-badge">
+                        <i class="fa-solid fa-clock"></i>
+                        Pending
+                    </span>
+
+                </div>
+
+
+                <!-- TIMELINE -->
+                <div class="recruitment-timeline">
+
+                    <h3>Recruitment Progress</h3>
+
+                    <p class="timeline-description">
+                        Follow the progress of your job application.
+                    </p>
+
+
+                    <div class="timeline-item completed" id="timelineApplied">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <h4>Application Submitted</h4>
+
+                            <p>
+                                Your job application has been successfully submitted.
+                            </p>
+
+                            <span id="timelineAppliedDate">Applied Date</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item" id="timelineReview">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <h4>Under Review</h4>
+
+                            <p>
+                                HR will review your application and profile.
+                            </p>
+
+                            <span id="timelineReviewDate">
+                                Waiting for HR review
+                            </span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item" id="timelineShortlisted">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <h4>Shortlisted</h4>
+
+                            <p>
+                                Your application has been shortlisted for the next stage.
+                            </p>
+
+                            <span>Shortlisting confirmation</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="timeline-item" id="timelineFinal">
+
+                        <div class="timeline-icon">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+
+                        <div class="timeline-content">
+                            <h4>Final Decision</h4>
+
+                            <p id="timelineFinalMessage">
+                                Awaiting the final recruitment decision.
+                            </p>
+
+                            <span id="timelineFinalDate">
+                                Pending
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HR REMARKS -->
+                <div class="hr-remarks-box">
+
+                    <div class="remarks-heading">
+                        <i class="fa-solid fa-comment-dots"></i>
+                        <h3>HR Feedback / Remarks</h3>
+                    </div>
+
+                    <p id="trackingHRRemarks">
+                        No feedback or remarks have been added by HR yet.
+                    </p>
+
+                </div>
+
+
+                <!-- INTERVIEW DETAILS -->
+                <div class="tracking-interview-box" id="trackingInterviewBox" hidden>
+
+                    <div class="interview-box-heading">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <h3>Interview Information</h3>
+                    </div>
+
+                    <div class="interview-info-grid">
+
+                        <div>
+                            <span>Interview Date</span>
+                            <strong id="trackingInterviewDate">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Interview Time</span>
+                            <strong id="trackingInterviewTime">-</strong>
+                        </div>
+
+                        <div>
+                            <span>Interview Mode</span>
+                            <strong id="trackingInterviewMode">-</strong>
+                        </div>
+
+                    </div>
+
+                    <a href="#" id="trackingInterviewLink"
+                       target="_blank" rel="noopener noreferrer"
+                       hidden>
+                        <i class="fa-solid fa-video"></i>
+                        Join Interview
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="jobs-footer">
+    <p>
+        © <span id="currentYear"></span> FindJob.
+        All Rights Reserved.
+    </p>
+</footer>
+
+
+<script src="../assets/js/auth.js"></script>
+<script src="../assets/js/application-status.js"></script>
+
+</body>
+</html>

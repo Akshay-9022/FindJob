@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Find Job</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/auth.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="auth-page">
+
+    <header class="auth-header">
+        <div class="container auth-nav">
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-briefcase"></i>
+                Find<span>Job</span>
+            </a>
+
+            <a href="index.html" class="back-home">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back to Home
+            </a>
+        </div>
+    </header>
+
+    <main class="auth-main">
+
+        <div class="auth-wrapper">
+
+            <!-- Left Side -->
+            <div class="auth-banner">
+
+                <span class="auth-tag">
+                    <i class="fa-solid fa-star"></i>
+                    Welcome to Find Job
+                </span>
+
+                <h1>
+                    Your Career Journey
+                    <span>Starts Here.</span>
+                </h1>
+
+                <p>
+                    Connect with top companies, explore career
+                    opportunities and discover your dream job.
+                </p>
+
+                <img
+                    src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800"
+                    alt="Team working together"
+                >
+
+                <div class="banner-points">
+                    <p><i class="fa-solid fa-circle-check"></i> Thousands of Job Opportunities</p>
+                    <p><i class="fa-solid fa-circle-check"></i> Easy Application Tracking</p>
+                    <p><i class="fa-solid fa-circle-check"></i> Connect with Top Recruiters</p>
+                </div>
+
+            </div>
+
+
+            <!-- Right Side Login Form -->
+            <div class="auth-form-container">
+
+                <div class="auth-form-heading">
+
+                    <h2>Welcome Back!</h2>
+
+                    <p>Login to continue your journey.</p>
+
+                </div>
+
+
+                <form id="loginForm">
+
+                    <!-- Role Selection -->
+                    <label class="form-label">Login As</label>
+
+                    <div class="role-selection">
+
+                        <label class="role-option active" id="studentRole">
+                            <input
+                                type="radio"
+                                name="role"
+                                value="student"
+                                checked
+                            >
+
+                            <i class="fa-solid fa-graduation-cap"></i>
+
+                            <span>Student</span>
+                        </label>
+
+
+                        <label class="role-option" id="hrRole">
+
+                            <input
+                                type="radio"
+                                name="role"
+                                value="hr"
+                            >
+
+                            <i class="fa-solid fa-building"></i>
+
+                            <span>HR / Recruiter</span>
+                        </label>
+
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="form-group">
+
+                        <label class="form-label" for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-regular fa-envelope"></i>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                placeholder="Enter your email"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Password -->
+                    <div class="form-group">
+
+                        <label class="form-label" for="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                placeholder="Enter your password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-extra">
+
+                        <label class="remember-option">
+                            <input type="checkbox" id="rememberMe">
+                            Remember Me
+                        </label>
+
+                        <a href="#" id="forgotPassword">
+                            Forgot Password?
+                        </a>
+
+                    </div>
+
+
+                    <button type="submit" class="auth-submit">
+                        Login to Account
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+
+                    <div id="loginMessage" class="auth-message"></div>
+
+                </form>
+
+
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+
+                <p class="register-text">
+                    Don't have an account?
+                    <a href="register.html">Create Account</a>
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <footer class="auth-footer">
+        <p>© 2026 Find Job. All Rights Reserved.</p>
+    </footer>
+
+
+    <script src="assets/js/auth.js"></script>
+
+</body>
+</html>
